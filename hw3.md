@@ -20,18 +20,7 @@
 
 ## 使用案例圖
 
-```mermaid
-flowchart LR
-    V["訪客"]
-    subgraph WEB["高科大魔術社官網"]
-      U1(["UC1 查看近期活動"])
-      U2(["UC2 查找過往活動"])
-      U3(["UC3 查詢社課時間"])
-    end
-    V --- U1
-    V --- U2
-    V --- U3
-```
+![訪客使用案例圖](diagrams/png/use-cases.png)
 
 ## UC1　查看近期活動
 
@@ -64,3 +53,5 @@ flowchart LR
 |2026/10/18|0|6|移入過往活動並標示已結束|
 
 以上為分類函式的模擬結果，沒有測試外部表單是否停止收件。
+
+[查看透明 PNG 圖檔](diagrams/png) · [查看 Mermaid 原始碼](diagrams/source)

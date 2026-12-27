@@ -1,0 +1,18 @@
+classDiagram
+    class Page {
+        +String title
+        +String subtitle
+        +String[] intro
+    }
+    class Section {
+        +String title
+        +String[] paragraphs
+        +String[] images
+    }
+    class Link {
+        +String label
+        +String href
+        +String until
+    }
+    Page "1" *-- "0..*" Section : sections
+    Section "1" *-- "0..*" Link : links

@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor V as 訪客
+    participant B as 瀏覽器
+    participant S as 網站主機
+    V->>B: 開啟首頁
+    B->>S: 讀取 EDIT_CONTENT.md
+    alt 內容載入成功
+        S-->>B: 回傳 Markdown
+        B->>B: 依台灣日期篩選近期活動
+        alt 有近期活動嗎？
+            B-->>V: 顯示介紹與報名連結
+        else 清單為空
+            B-->>V: 提示查看過往紀錄
+        end
+    else 無法讀取
+        S-->>B: 回傳錯誤
+        B-->>V: 提示稍後重新整理
+    end

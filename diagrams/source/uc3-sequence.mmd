@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor V as 訪客
+    participant B as 瀏覽器
+    participant S as 網站主機
+    V->>B: 點選本學期社課時間
+    B->>S: 讀取 CLASS_SCHEDULE.md
+    alt 內容載入成功
+        S-->>B: 回傳 Markdown
+        B->>B: 解析社課頁的時間、地點與停課安排
+        B-->>V: 顯示社課與停課資訊
+    else 無法讀取
+        S-->>B: 回傳錯誤
+        B-->>V: 提示稍後重新整理
+    end

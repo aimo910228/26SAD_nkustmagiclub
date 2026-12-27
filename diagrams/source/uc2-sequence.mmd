@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor V as 訪客
+    participant B as 瀏覽器
+    participant S as 網站主機
+    V->>B: 點選更多活動
+    B->>S: 讀取 EDIT_CONTENT.md
+    alt 內容載入成功
+        S-->>B: 回傳 Markdown
+        B->>B: 篩選已結束項目並按到期日降冪排列
+        alt 有過往活動嗎？
+            B-->>V: 標示已結束並保留原網址
+        else 清單為空
+            B-->>V: 顯示紀錄保留說明
+        end
+    else 無法讀取
+        S-->>B: 回傳錯誤
+        B-->>V: 提示稍後重新整理
+    end
