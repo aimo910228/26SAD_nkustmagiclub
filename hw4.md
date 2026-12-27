@@ -1,44 +1,47 @@
-# 作業四　高科大魔術社官網系統設計
+# 作業四　高科大魔術社網站系統設計
 
-[專題首頁](README.md) · [作業三：需求與案例](hw3.md)
+[需求分析](hw3.md) · [專題首頁](README.md)
 
-## UML 類別圖
+## 類別圖
 
-依官網 app.js 的物件結構建立概念模型。網站實際由 JavaScript 函式解析 Markdown，圖中類別代表資料的組織方式。
+圖中類別與方法表示設計責任。官網實作以 JavaScript 函式 parseContent 解析 Markdown、prepareActivities 分組、renderPage 呈現。社課另讀 CLASS_SCHEDULE.md。
 
-![頁面、區塊與連結類別圖](diagrams/png/classes.png)
+![設計類別](diagrams/png/classes.png)
 
-parseContent 整理頁面、區塊與連結。eventEndDate 解析選填的到期日。prepareActivities 依台灣日期及頁面類型分類，再交由 renderPage 顯示。社課頁不套用活動歸檔規則。
+## UC1　活動查詢與報名
 
-## UC1　查看近期活動
-
-### 循序圖
-
-![UC1 循序圖](diagrams/png/uc1-sequence.png)
-
-### 活動圖
-
-![UC1 活動圖](diagrams/png/uc1-activity.png)
-
-## UC2　查找過往活動
+訪客開啟首頁，活動清單可讀。訪客可查看表單，收件結果由外部服務管理。
 
 ### 循序圖
 
-![UC2 循序圖](diagrams/png/uc2-sequence.png)
+![活動查詢與報名循序圖](diagrams/png/uc1-sequence.png)
 
 ### 活動圖
 
-![UC2 活動圖](diagrams/png/uc2-activity.png)
+![活動查詢與報名活動圖](diagrams/png/uc1-activity.png)
 
-## UC3　查詢社課時間
+## UC2　活動自動歸檔
+
+訪客載入活動頁，或開啟中的分頁跨日。已結束的連結保留原網址。
 
 ### 循序圖
 
-![UC3 循序圖](diagrams/png/uc3-sequence.png)
+![活動自動歸檔循序圖](diagrams/png/uc2-sequence.png)
 
 ### 活動圖
 
-![UC3 活動圖](diagrams/png/uc3-activity.png)
+![活動自動歸檔活動圖](diagrams/png/uc2-activity.png)
 
+## UC3　內容更新與發布
 
-[查看透明 PNG 圖檔](diagrams/png) · [查看 Mermaid 原始碼](diagrams/source)
+有寫入權限的幹部已確認文案和圖片。正式站顯示已核對的內容，GitHub 保留版本紀錄。
+
+### 循序圖
+
+![內容更新與發布循序圖](diagrams/png/uc3-sequence.png)
+
+### 活動圖
+
+![內容更新與發布活動圖](diagrams/png/uc3-activity.png)
+
+[透明 PNG](diagrams/png) · diagrams/source 內的 Mermaid 為舊版紀錄。
