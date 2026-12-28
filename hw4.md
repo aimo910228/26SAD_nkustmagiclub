@@ -2,6 +2,8 @@
 
 [需求分析](hw3.md) · [專題首頁](README.md)
 
+第一版的設計重點是晚會資訊與報名入口，沿用既有日期歸檔功能。晚會後的維護以幹部頁為例，先將照片上傳至 images/team/，再更新 TEAM.md 的姓名、系所、替代文字和路徑，提交後檢查 GitHub Pages 與正式頁面。
+
 ## 類別圖
 
 圖中類別與方法表示設計責任。官網實作以 JavaScript 函式 parseContent 解析 Markdown、prepareActivities 分組、renderPage 呈現。社課另讀 CLASS_SCHEDULE.md。
