@@ -4,6 +4,8 @@
 
 課堂專案 10/1 至 12/21。第一版目標為 10/16 部署，10/17 晚會後再安排改版。
 
+依[課程文件](https://docs.google.com/document/d/1mml8TFWTdzgx4XhYa8xeZkMWJJ9UQNFTIj9bIGBZC3o/edit)及[高科大行事曆](https://eng.nkust.edu.tw/var/file/131/1131/img/1333/calen115-1.pdf)整理。第 5 週完成作業一、二，第 10 週完成作業三、四。完成週次依組長回顧，與 GitHub 同步日期分開。
+
 |作業|內容|
 |---|---|
 |[作業一](../README.md#作業一專題介紹)|專題動機、系統範圍與組員|

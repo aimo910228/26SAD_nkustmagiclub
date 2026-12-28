@@ -1,19 +1,2 @@
-const sharp=require('sharp'),fs=require('fs'),r=[["A 需求與範圍","無","1","2","3","2","0","2","0","2","0"],["B 架構與介面","A","1","2","3","2","2","4","2","4","0"],["C 網域與部署設定","A","1","1.5","5","2","2","4","7","9","5"],["D 首頁與報名入口","B","2","3.5","8","4","4","8","5","9","1"],["E 活動歸檔與晚會頁","B","3","4.5","9","5","4","9","4","9","0"],["F 整合與裝置測試","CDE","1","3","5","3","9","12","9","12","0"],["G 修正與驗收","F","1","2.5","7","3","12","15","12","15","0"],["H 第一版部署","G","0.5","1","1.5","1","15","16","15","16","0"],["W 晚會當日","H","—","—","—","1","16","17","16","17","0"],["I 英文與媒體頁","W","2","3","4","3","17","20","17","20","0"],["J 團隊頁與維護","I","2","4","6","4","20","24","20","24","0"],["K 維護與課程文件","J","—","—","—","58","24","82","24","82","0"]];
-const N='#193952',T='#09695e',R='#ad382c',G='#546776',W='#fff';let s='';
-function box(x,y,w,h,c){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>'}
-function t(x,y,a,z=18,c=N,l='middle'){s+='<text x="'+x+'" y="'+y+'" font-family="Microsoft JhengHei" font-weight="bold" font-size="'+z+'" fill="'+c+'" text-anchor="'+l+'">'+a+'</text>'}
-function save(n){const svg='<svg width="2400" height="920" viewBox="0 0 1200 460" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';s='';return sharp(Buffer.from(svg)).png({palette:true}).toFile(n+'.png')}
-let X=d=>365+d*10;
-for(let [d,v] of [[0,'10/1'],[9,'10/10'],[16,'10/17'],[24,'10/25'],[31,'11/1'],[61,'12/1'],[82,'12/21']]){t(X(d)-(d==82?22:0),21,v,17,d==16?R:N);box(X(d)-1,32,2,379,d==16?R:'#cddce3')}
-t(14,21,'課堂規劃',18,N,'start');t(259,21,'起訖日期')
-let date=d=>{let a=new Date(Date.UTC(2026,9,+d));return (a.getUTCMonth()+1)+'/'+a.getUTCDate()}
-r.forEach(([l,p,o,m,b,e,a,f],i)=>{let y=50+i*31.6,c=i==8?R:i>8?T:N;t(14,y+6,l,18,c,'start');t(259,y+6,e=='1'?date(+a+1):date(+a+1)+' – '+date(f),17,c);box(X(a),y-9,e*10,18,c)})
-t(600,448,'第一版 10/16 完成部署　｜　10/17 晚會　｜　10/18 起改版　｜　12/21 課堂專案結束',21,R);save('gantt')
-function path(d){s+='<path d="'+d+'" fill="none" stroke="#678693" stroke-width="3" marker-end="url(#tip)"/>'}
-s+='<defs><marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#678693"/></marker></defs>'
-let xx=[100,300,500,500,500,700,900,1100,1100,820,540,260],yy=[146,146,45,146,247,146,146,146,367,367,367,367]
-for(let i=0;i<12;i++){let x=xx[i],y=yy[i],[l,p,o,m,b,e,a,f,u,v,z]=r[i],c=+z?G:i>8?T:R;box(x-92,y-39,184,78,c);t(x,y-10,l,17,W);t(x,y+18,i==8?'10/17 固定日期':i==11?'10/25 – 12/21':e+' 天　浮時 '+z+' 天',15,W)}
-for(let x of [192,392,592,792,992])path('M'+x+' 146h15')
-path('M100 107V45H407');path('M300 185V247H407');path('M592 45H700V106');path('M592 247H700V186');path('M1100 185V327')
-for(let x of [1008,728,448])path('M'+x+' 367h-95')
-t(100,237,'第一版要徑',21,R);t(100,266,'共 16 天',20,R);t(946,265,'10/16 部署完成',21,R);t(680,443,'晚會結束後才啟動 I、J，K 為維護與課程文件的預留期間。',20,T);save('pert')
+// 保留舊入口，統一由同一份排程資料計算與繪圖。
+require('child_process').execFileSync(process.env.PYTHON || 'python', [require('path').join(__dirname, 'schedule.py')], {stdio:'inherit'});
